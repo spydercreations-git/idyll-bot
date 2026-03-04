@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: idyll-workspace-assistant
+    env: node
+    buildCommand: npm install
+    startCommand: npm run deploy
+    healthCheckPath: /health
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: PAYMENT_CHANNEL_ID
+        sync: false
+      - key: INVOICE_CONFIRMATION_CHANNEL_ID
+        sync: false
+      - key: WELCOME_CHANNEL_ID
+        sync: false
+      - key: PORT
+        value: 5000
